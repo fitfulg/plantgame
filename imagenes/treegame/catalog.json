@@ -1,0 +1,744 @@
+{
+  "source": "Parcs i Jardins de Barcelona — Nomenclatura. Reconeixement de plantes: arbres i palmeres",
+  "license": "CC BY-NC-ND 4.0",
+  "species": [
+    {
+      "name": "acer monspessulanum",
+      "images": [
+        "treegame/species-01-01.jpg",
+        "treegame/species-01-02.jpg",
+        "treegame/species-01-03.jpg",
+        "treegame/species-01-04.jpg",
+        "treegame/species-01-05.jpg"
+      ],
+      "pages": [
+        4,
+        5,
+        6
+      ],
+      "commonName": "Auró negre / Arce de Montpellier"
+    },
+    {
+      "name": "albizia julibrissin",
+      "images": [
+        "treegame/species-02-01.jpg",
+        "treegame/species-02-02.jpg",
+        "treegame/species-02-03.jpg",
+        "treegame/species-02-04.jpg",
+        "treegame/species-02-05.jpg"
+      ],
+      "pages": [
+        7,
+        8,
+        9
+      ],
+      "commonName": "Acàcia de Constantinoble / Árbol de la seda"
+    },
+    {
+      "name": "brachychiton populneus",
+      "images": [
+        "treegame/species-03-01.jpg",
+        "treegame/species-03-02.jpg",
+        "treegame/species-03-03.jpg",
+        "treegame/species-03-04.jpg",
+        "treegame/species-03-05.jpg"
+      ],
+      "pages": [
+        10,
+        11,
+        12
+      ],
+      "commonName": "Arbre ampolla / Árbol botella"
+    },
+    {
+      "name": "catalpa bignonioides",
+      "images": [
+        "treegame/species-04-01.jpg",
+        "treegame/species-04-02.jpg",
+        "treegame/species-04-03.jpg",
+        "treegame/species-04-04.jpg",
+        "treegame/species-04-05.jpg"
+      ],
+      "pages": [
+        13,
+        14,
+        15
+      ],
+      "commonName": "Catalpa"
+    },
+    {
+      "name": "cedrus deodara",
+      "images": [
+        "treegame/species-05-01.jpg",
+        "treegame/species-05-02.jpg",
+        "treegame/species-05-03.jpg",
+        "treegame/species-05-04.jpg",
+        "treegame/species-05-05.jpg"
+      ],
+      "pages": [
+        16,
+        17,
+        18
+      ],
+      "commonName": "Cedre de l'Himàlaia / Cedro del Himalaya"
+    },
+    {
+      "name": "celtis australis",
+      "images": [
+        "treegame/species-06-01.jpg",
+        "treegame/species-06-02.jpg",
+        "treegame/species-06-03.jpg",
+        "treegame/species-06-04.jpg",
+        "treegame/species-06-05.jpg"
+      ],
+      "pages": [
+        19,
+        20,
+        21
+      ],
+      "commonName": "Lledoner / Almez"
+    },
+    {
+      "name": "ceratonia siliqua",
+      "images": [
+        "treegame/species-07-01.jpg",
+        "treegame/species-07-02.jpg",
+        "treegame/species-07-03.jpg",
+        "treegame/species-07-04.jpg",
+        "treegame/species-07-05.jpg"
+      ],
+      "pages": [
+        22,
+        23,
+        24
+      ],
+      "commonName": "Garrofer / Algarrobo"
+    },
+    {
+      "name": "cercis siliquastrum",
+      "images": [
+        "treegame/species-08-01.jpg",
+        "treegame/species-08-02.jpg",
+        "treegame/species-08-03.jpg",
+        "treegame/species-08-04.jpg",
+        "treegame/species-08-05.jpg"
+      ],
+      "pages": [
+        25,
+        26,
+        27
+      ],
+      "commonName": "Arbre de l'amor / Arbre de Judes / Árbol del amor"
+    },
+    {
+      "name": "chamaerops humilis",
+      "images": [
+        "treegame/species-09-01.jpg",
+        "treegame/species-09-02.jpg",
+        "treegame/species-09-03.jpg",
+        "treegame/species-09-04.jpg",
+        "treegame/species-09-05.jpg"
+      ],
+      "pages": [
+        28,
+        29,
+        30
+      ],
+      "commonName": "Margalló / Palmito"
+    },
+    {
+      "name": "citrus aurantium",
+      "images": [
+        "treegame/species-10-01.jpg",
+        "treegame/species-10-02.jpg",
+        "treegame/species-10-03.jpg",
+        "treegame/species-10-04.jpg",
+        "treegame/species-10-05.jpg"
+      ],
+      "pages": [
+        31,
+        32,
+        33
+      ],
+      "commonName": "Taronger agre / Naranjo amargo"
+    },
+    {
+      "name": "cupressus sempervirens",
+      "images": [
+        "treegame/species-11-01.jpg",
+        "treegame/species-11-02.jpg",
+        "treegame/species-11-03.jpg",
+        "treegame/species-11-04.jpg",
+        "treegame/species-11-05.jpg"
+      ],
+      "pages": [
+        34,
+        35,
+        36
+      ],
+      "commonName": "Xiprer / Ciprés"
+    },
+    {
+      "name": "cycas revoluta",
+      "images": [
+        "treegame/species-12-01.jpg",
+        "treegame/species-12-02.jpg",
+        "treegame/species-12-03.jpg",
+        "treegame/species-12-04.jpg",
+        "treegame/species-12-05.jpg",
+        "treegame/species-12-06.jpg",
+        "treegame/species-12-07.jpg",
+        "treegame/species-12-08.jpg"
+      ],
+      "pages": [
+        37,
+        38,
+        39
+      ],
+      "commonName": "Cica / Cica del Japó"
+    },
+    {
+      "name": "eucalyptus camaldulensis",
+      "images": [
+        "treegame/species-13-01.jpg",
+        "treegame/species-13-02.jpg",
+        "treegame/species-13-03.jpg",
+        "treegame/species-13-04.jpg",
+        "treegame/species-13-05.jpg"
+      ],
+      "pages": [
+        40,
+        41,
+        42
+      ],
+      "commonName": "Eucaliptus de fulla estreta / Gomero rojo"
+    },
+    {
+      "name": "ficus carica",
+      "images": [
+        "treegame/species-14-01.jpg",
+        "treegame/species-14-02.jpg",
+        "treegame/species-14-03.jpg",
+        "treegame/species-14-04.jpg",
+        "treegame/species-14-05.jpg"
+      ],
+      "pages": [
+        43,
+        44,
+        45
+      ],
+      "commonName": "Figuera / Higuera"
+    },
+    {
+      "name": "firmiana simplex",
+      "images": [
+        "treegame/species-15-01.jpg",
+        "treegame/species-15-02.jpg",
+        "treegame/species-15-03.jpg",
+        "treegame/species-15-04.jpg",
+        "treegame/species-15-05.jpg"
+      ],
+      "pages": [
+        46,
+        47,
+        48
+      ],
+      "commonName": "Firmiana / Parasol de la China"
+    },
+    {
+      "name": "ginkgo biloba",
+      "images": [
+        "treegame/species-16-01.jpg",
+        "treegame/species-16-02.jpg",
+        "treegame/species-16-03.jpg",
+        "treegame/species-16-04.jpg",
+        "treegame/species-16-05.jpg"
+      ],
+      "pages": [
+        49,
+        50,
+        51
+      ],
+      "commonName": "Ginkgo / Árbol de los cuarenta escudos"
+    },
+    {
+      "name": "gleditsia triacanthos",
+      "images": [
+        "treegame/species-17-01.jpg",
+        "treegame/species-17-02.jpg",
+        "treegame/species-17-03.jpg",
+        "treegame/species-17-04.jpg",
+        "treegame/species-17-05.jpg"
+      ],
+      "pages": [
+        52,
+        53,
+        54
+      ],
+      "commonName": "Acàcia de les tres punxes / Acacia de tres espinas"
+    },
+    {
+      "name": "grevillea robusta",
+      "images": [
+        "treegame/species-18-01.jpg",
+        "treegame/species-18-02.jpg",
+        "treegame/species-18-03.jpg",
+        "treegame/species-18-04.jpg",
+        "treegame/species-18-05.jpg"
+      ],
+      "pages": [
+        55,
+        56,
+        57
+      ],
+      "commonName": "Roure australià / Roble australiano"
+    },
+    {
+      "name": "jacaranda mimosifolia",
+      "images": [
+        "treegame/species-19-01.jpg",
+        "treegame/species-19-02.jpg",
+        "treegame/species-19-03.jpg",
+        "treegame/species-19-04.jpg",
+        "treegame/species-19-05.jpg"
+      ],
+      "pages": [
+        58,
+        59,
+        60
+      ],
+      "commonName": "Xicranda / Jacaranda"
+    },
+    {
+      "name": "lagerstroemia indica",
+      "images": [
+        "treegame/species-20-01.jpg",
+        "treegame/species-20-02.jpg",
+        "treegame/species-20-03.jpg",
+        "treegame/species-20-04.jpg",
+        "treegame/species-20-05.jpg"
+      ],
+      "pages": [
+        61,
+        62,
+        63
+      ],
+      "commonName": "Arbre de Júpiter / Árbol de Júpiter"
+    },
+    {
+      "name": "ligustrum lucidum",
+      "images": [
+        "treegame/species-21-01.jpg",
+        "treegame/species-21-02.jpg",
+        "treegame/species-21-03.jpg",
+        "treegame/species-21-04.jpg",
+        "treegame/species-21-05.jpg"
+      ],
+      "pages": [
+        64,
+        65,
+        66
+      ],
+      "commonName": "Troana / Aligustre del Japón"
+    },
+    {
+      "name": "magnolia grandiflora",
+      "images": [
+        "treegame/species-22-01.jpg",
+        "treegame/species-22-02.jpg",
+        "treegame/species-22-03.jpg",
+        "treegame/species-22-04.jpg",
+        "treegame/species-22-05.jpg",
+        "treegame/species-22-06.jpg"
+      ],
+      "pages": [
+        67,
+        68,
+        69
+      ],
+      "commonName": "Magnòlia / Magnolio común"
+    },
+    {
+      "name": "melia azedarach",
+      "images": [
+        "treegame/species-23-01.jpg",
+        "treegame/species-23-02.jpg",
+        "treegame/species-23-03.jpg",
+        "treegame/species-23-04.jpg",
+        "treegame/species-23-05.jpg"
+      ],
+      "pages": [
+        70,
+        71,
+        72
+      ],
+      "commonName": "Mèlia / Cinamomo"
+    },
+    {
+      "name": "olea europaea",
+      "images": [
+        "treegame/species-24-01.jpg",
+        "treegame/species-24-02.jpg",
+        "treegame/species-24-03.jpg",
+        "treegame/species-24-04.jpg",
+        "treegame/species-24-05.jpg"
+      ],
+      "pages": [
+        73,
+        74,
+        75
+      ],
+      "commonName": "Olivera / Olivo"
+    },
+    {
+      "name": "parkinsonia aculeata",
+      "images": [
+        "treegame/species-25-01.jpg",
+        "treegame/species-25-02.jpg",
+        "treegame/species-25-03.jpg",
+        "treegame/species-25-04.jpg",
+        "treegame/species-25-05.jpg"
+      ],
+      "pages": [
+        76,
+        77,
+        78
+      ],
+      "commonName": "Parquinsònia / Palo verde / Espinillo"
+    },
+    {
+      "name": "phoenix canariensis",
+      "images": [
+        "treegame/species-26-01.jpg",
+        "treegame/species-26-02.jpg",
+        "treegame/species-26-03.jpg",
+        "treegame/species-26-04.jpg",
+        "treegame/species-26-05.jpg"
+      ],
+      "pages": [
+        79,
+        80,
+        81
+      ],
+      "commonName": "Palmera canària / Palmera canaria"
+    },
+    {
+      "name": "phoenix dactylifera",
+      "images": [
+        "treegame/species-27-01.jpg",
+        "treegame/species-27-02.jpg",
+        "treegame/species-27-03.jpg",
+        "treegame/species-27-04.jpg",
+        "treegame/species-27-05.jpg"
+      ],
+      "pages": [
+        82,
+        83,
+        84
+      ],
+      "commonName": "Palmera datilera / Palmera datilera"
+    },
+    {
+      "name": "phytolacca dioica",
+      "images": [
+        "treegame/species-28-01.jpg",
+        "treegame/species-28-02.jpg",
+        "treegame/species-28-03.jpg",
+        "treegame/species-28-04.jpg",
+        "treegame/species-28-05.jpg"
+      ],
+      "pages": [
+        85,
+        86,
+        87
+      ],
+      "commonName": "Bellaombra / Ombú / Árbol de la bella sombra"
+    },
+    {
+      "name": "pinus halepensis",
+      "images": [
+        "treegame/species-29-01.jpg",
+        "treegame/species-29-02.jpg",
+        "treegame/species-29-03.jpg",
+        "treegame/species-29-04.jpg",
+        "treegame/species-29-05.jpg"
+      ],
+      "pages": [
+        88,
+        89,
+        90
+      ],
+      "commonName": "Pi blanc / Pino carrasco"
+    },
+    {
+      "name": "pinus pinea",
+      "images": [
+        "treegame/species-30-01.jpg",
+        "treegame/species-30-02.jpg",
+        "treegame/species-30-03.jpg",
+        "treegame/species-30-04.jpg",
+        "treegame/species-30-05.jpg"
+      ],
+      "pages": [
+        91,
+        92,
+        93
+      ],
+      "commonName": "Pi pinyoner / Pino piñonero"
+    },
+    {
+      "name": "platanus x hispanica",
+      "images": [
+        "treegame/species-31-01.jpg",
+        "treegame/species-31-02.jpg",
+        "treegame/species-31-03.jpg",
+        "treegame/species-31-04.jpg",
+        "treegame/species-31-05.jpg"
+      ],
+      "pages": [
+        94,
+        95,
+        96
+      ],
+      "commonName": "Plàtan d'ombra / Plátano de sombra"
+    },
+    {
+      "name": "populus alba",
+      "images": [
+        "treegame/species-32-01.jpg",
+        "treegame/species-32-02.jpg",
+        "treegame/species-32-03.jpg",
+        "treegame/species-32-04.jpg",
+        "treegame/species-32-05.jpg"
+      ],
+      "pages": [
+        97,
+        98,
+        99
+      ],
+      "commonName": "Àlber / Xop blanc / Álamo blanco"
+    },
+    {
+      "name": "prunus cerasifera var. pissardii",
+      "images": [
+        "treegame/species-33-01.jpg",
+        "treegame/species-33-02.jpg",
+        "treegame/species-33-03.jpg",
+        "treegame/species-33-04.jpg",
+        "treegame/species-33-05.jpg"
+      ],
+      "pages": [
+        100,
+        101,
+        102
+      ],
+      "commonName": "Prunera de fulla vermella / Ciruelo rojo"
+    },
+    {
+      "name": "prunus dulcis",
+      "images": [
+        "treegame/species-34-01.jpg",
+        "treegame/species-34-02.jpg",
+        "treegame/species-34-03.jpg",
+        "treegame/species-34-04.jpg",
+        "treegame/species-34-05.jpg"
+      ],
+      "pages": [
+        103,
+        104,
+        105
+      ],
+      "commonName": "Ametller / Almendro"
+    },
+    {
+      "name": "punica granatum",
+      "images": [
+        "treegame/species-35-01.jpg",
+        "treegame/species-35-02.jpg",
+        "treegame/species-35-03.jpg",
+        "treegame/species-35-04.jpg",
+        "treegame/species-35-05.jpg"
+      ],
+      "pages": [
+        106,
+        107,
+        108
+      ],
+      "commonName": "Magraner / Granado"
+    },
+    {
+      "name": "quercus ilex",
+      "images": [
+        "treegame/species-36-01.jpg",
+        "treegame/species-36-02.jpg",
+        "treegame/species-36-03.jpg",
+        "treegame/species-36-04.jpg",
+        "treegame/species-36-05.jpg"
+      ],
+      "pages": [
+        109,
+        110,
+        111
+      ],
+      "commonName": "Alzina / Encina"
+    },
+    {
+      "name": "robinia pseudoacacia",
+      "images": [
+        "treegame/species-37-01.jpg",
+        "treegame/species-37-02.jpg",
+        "treegame/species-37-03.jpg",
+        "treegame/species-37-04.jpg",
+        "treegame/species-37-05.jpg"
+      ],
+      "pages": [
+        112,
+        113,
+        114
+      ],
+      "commonName": "Robínia / Falsa acacia"
+    },
+    {
+      "name": "salix babylonica",
+      "images": [
+        "treegame/species-38-01.jpg",
+        "treegame/species-38-02.jpg",
+        "treegame/species-38-03.jpg",
+        "treegame/species-38-04.jpg",
+        "treegame/species-38-05.jpg"
+      ],
+      "pages": [
+        115,
+        116,
+        117
+      ],
+      "commonName": "Desmai / Sauce llorón"
+    },
+    {
+      "name": "schinus molle",
+      "images": [
+        "treegame/species-39-01.jpg",
+        "treegame/species-39-02.jpg",
+        "treegame/species-39-03.jpg",
+        "treegame/species-39-04.jpg",
+        "treegame/species-39-05.jpg"
+      ],
+      "pages": [
+        118,
+        119,
+        120
+      ],
+      "commonName": "Fals pebrer / Falso pimentero"
+    },
+    {
+      "name": "styphnolobium japonicum",
+      "images": [
+        "treegame/species-40-01.jpg",
+        "treegame/species-40-02.jpg",
+        "treegame/species-40-03.jpg",
+        "treegame/species-40-04.jpg",
+        "treegame/species-40-05.jpg"
+      ],
+      "pages": [
+        121,
+        122,
+        123
+      ],
+      "commonName": "Acàcia del Japó / Sófora"
+    },
+    {
+      "name": "tamarix gallica",
+      "images": [
+        "treegame/species-41-01.jpg",
+        "treegame/species-41-02.jpg",
+        "treegame/species-41-03.jpg",
+        "treegame/species-41-04.jpg",
+        "treegame/species-41-05.jpg"
+      ],
+      "pages": [
+        124,
+        125,
+        126
+      ],
+      "commonName": "Tamariu / Tamarell / Tamarindo / Taray"
+    },
+    {
+      "name": "taxus baccata",
+      "images": [
+        "treegame/species-42-01.jpg",
+        "treegame/species-42-02.jpg",
+        "treegame/species-42-03.jpg",
+        "treegame/species-42-04.jpg"
+      ],
+      "pages": [
+        127,
+        128
+      ],
+      "commonName": "Teix / Tejo"
+    },
+    {
+      "name": "tilia tomentosa",
+      "images": [
+        "treegame/species-43-01.jpg",
+        "treegame/species-43-02.jpg",
+        "treegame/species-43-03.jpg",
+        "treegame/species-43-04.jpg",
+        "treegame/species-43-05.jpg"
+      ],
+      "pages": [
+        129,
+        130,
+        131
+      ],
+      "commonName": "Til·ler argentat / Tilo plateado"
+    },
+    {
+      "name": "tipuana tipu",
+      "images": [
+        "treegame/species-44-01.jpg",
+        "treegame/species-44-02.jpg",
+        "treegame/species-44-03.jpg",
+        "treegame/species-44-04.jpg",
+        "treegame/species-44-05.jpg"
+      ],
+      "pages": [
+        132,
+        133,
+        134
+      ],
+      "commonName": "Tipuana / Palo rosa"
+    },
+    {
+      "name": "washingtonia filifera",
+      "images": [
+        "treegame/species-45-01.jpg",
+        "treegame/species-45-02.jpg",
+        "treegame/species-45-03.jpg",
+        "treegame/species-45-04.jpg",
+        "treegame/species-45-05.jpg"
+      ],
+      "pages": [
+        135,
+        136,
+        137
+      ],
+      "commonName": "Whasingtònia / Palmera de California"
+    },
+    {
+      "name": "washingtonia robusta",
+      "images": [
+        "treegame/species-46-01.jpg",
+        "treegame/species-46-02.jpg",
+        "treegame/species-46-03.jpg",
+        "treegame/species-46-04.jpg",
+        "treegame/species-46-05.jpg"
+      ],
+      "pages": [
+        138,
+        139,
+        140
+      ],
+      "commonName": "Palmera robusta / Palmera mexicana"
+    }
+  ]
+}

@@ -1,0 +1,1122 @@
+<!DOCTYPE html>
+<html lang="ca">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <title>ArbreGame · Arbres i palmeres</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background-color: #121212;
+      color: #e0e0e0;
+      margin: 0;
+      padding: 20px;
+    }
+
+    h1 {
+      color: #90caf9;
+    }
+
+    #plant-container {
+      display: inline-block;
+      overflow: hidden;
+      border: 2px solid #555;
+      border-radius: 10px;
+      background-color: #1e1e1e;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);
+    }
+
+    #plant-image {
+      width: auto;
+      max-height: 60vh;
+      max-width: 90vw;
+      object-fit: contain;
+      margin: 10px auto;
+      display: block;
+      transition: transform 0.2s ease;
+    }
+
+
+    #input-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 6px;
+      margin: 10px auto;
+      flex-wrap: nowrap;
+      width: 100%;
+      max-width: 400px;
+    }
+
+    #input-container input {
+      flex: 1;
+      min-width: 0;
+      padding: 8px;
+      font-size: 16px;
+      border: 2px solid #555;
+      border-radius: 5px;
+      background-color: #1e1e1e;
+      color: #e0e0e0;
+    }
+
+    #input-container button {
+      padding: 8px 14px;
+      font-size: 15px;
+      border: none;
+      border-radius: 5px;
+      background-color: #1976d2;
+      color: white;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    #input-container button:hover {
+      background-color: #1565c0;
+    }
+
+    @media (max-width: 480px) {
+      #input-container {
+        flex-direction: row;
+        width: 95%;
+        max-width: 340px;
+      }
+
+      #input-container input {
+        font-size: 14px;
+        padding: 6px;
+      }
+
+      #input-container button {
+        font-size: 14px;
+        padding: 6px 10px;
+      }
+    }
+
+    button:hover {
+      background-color: #1565c0;
+    }
+
+    #deck-select {
+      font-size: 18px;
+      padding: 5px 10px;
+      border-radius: 5px;
+      background-color: #1e1e1e;
+      color: #e0e0e0;
+      border: 2px solid #555;
+      margin-top: 10px;
+    }
+
+    #result {
+      font-size: 22px;
+      font-weight: bold;
+      margin-top: 15px;
+    }
+
+    .sci-name {
+      color: #ffffff;
+      font-weight: bold;
+    }
+
+    .common-name {
+      color: #81c784;
+      font-style: italic;
+      margin-left: 10px;
+    }
+
+    #scoreboard {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 15px 0;
+      font-size: 15px;
+    }
+
+    #scoreboard .stat {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 8px;
+      border-radius: 6px;
+      font-weight: 600;
+      background-color: #1e1e1e;
+    }
+
+    .correct {
+      color: #4caf50;
+      border: 1px solid #4caf50;
+    }
+
+    .wrong {
+      color: #f44336;
+      border: 1px solid #f44336;
+    }
+
+    .cycles {
+      color: #8bc34a;
+      border: none;
+      /* 🟢 Elimina el contorn */
+      background-color: transparent;
+    }
+
+    .deck {
+      color: #ffb300;
+      border: none;
+      background-color: transparent;
+    }
+
+
+    @media (max-width: 480px) {
+      #scoreboard {
+        font-size: 13px;
+        gap: 6px;
+      }
+
+      #scoreboard .stat {
+        padding: 3px 6px;
+      }
+    }
+
+
+
+    #summary {
+      font-size: 20px;
+      font-weight: bold;
+      margin-top: 20px;
+      color: #ffeb3b;
+    }
+
+    #plant-list {
+      position: fixed;
+      right: 10px;
+      top: 80px;
+      width: 250px;
+      max-height: 80vh;
+      overflow-y: auto;
+      background-color: #1e1e1e;
+      border: 2px solid #555;
+      border-radius: 8px;
+      padding: 10px;
+      font-size: 14px;
+      text-align: left;
+    }
+
+    #plant-list h2 {
+      color: #90caf9;
+      font-size: 16px;
+      margin-top: 0;
+    }
+
+    #plant-list ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    #plant-list li {
+      margin: 6px 0;
+      font-size: 18px;
+      line-height: 1.5;
+    }
+
+    #plant-list li {
+      margin: 8px 0;
+      font-size: 18px;
+      line-height: 1.5;
+      text-align: left;
+    }
+
+    #plant-list li.completed {
+      text-decoration: line-through;
+      color: #888;
+    }
+
+
+    @media (max-width: 768px) {
+      #plant-list {
+        position: static;
+        width: 100%;
+        max-height: none;
+        margin-top: 10px;
+      }
+
+      #plant-list ul {
+        display: block;
+        padding: 0 10px;
+      }
+
+      #plant-list li {
+        display: block;
+        text-align: center;
+        font-size: 17px;
+        margin: 10px 0;
+      }
+    }
+
+
+    #welcome-message {
+      position: fixed;
+      top: 45%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: rgba(0, 0, 0, 0.8);
+      color: #ffeb3b;
+      font-size: 22px;
+      font-weight: bold;
+      padding: 14px 22px;
+      border-radius: 10px;
+      text-align: center;
+      z-index: 9999;
+      opacity: 0;
+      animation: fadeInOut 2.5s ease-in-out forwards;
+      line-height: 1.4;
+      box-shadow: 0 0 10px rgba(255, 235, 59, 0.4);
+    }
+
+    @media (max-width: 480px) {
+      #welcome-message {
+        font-size: 18px;
+        padding: 12px 18px;
+        width: 80%;
+        line-height: 1.3;
+      }
+    }
+
+    @keyframes fadeInOut {
+      0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.9);
+      }
+
+      10% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+      }
+
+      90% {
+        opacity: 1;
+      }
+
+      100% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.95);
+      }
+    }
+
+    h1:hover,
+    #plant-list li:hover {
+      cursor: pointer;
+    }
+
+    #version-tag {
+      position: fixed;
+      bottom: 6px;
+      right: 10px;
+      font-size: 12px;
+      color: #90caf9;
+      opacity: 0.8;
+      font-family: monospace;
+      background-color: rgba(0, 0, 0, 0.6);
+      padding: 3px 6px;
+      border-radius: 5px;
+      z-index: 999;
+    }
+
+    @media (max-width: 480px) {
+      #version-tag {
+        font-size: 11px;
+        bottom: 4px;
+        right: 6px;
+        opacity: 0.9;
+      }
+    }
+
+    * { box-sizing:border-box; }
+    body { background:#101a17; color:#e6eee7; }
+    #plant-container { max-width:100%; }
+    #plant-image { max-width:100%; }
+    @media (min-width:1101px) { body { padding-right:290px; } }
+    @media (max-width:1100px) { #plant-list { position:static; width:100%; max-width:760px; max-height:none; margin:16px auto; } }
+    h1 { color:#a8d5a2; margin-bottom:6px; cursor:pointer; }
+    .subtitle { color:#acc1b1; margin:0 0 18px; font-size:14px; }
+    #plant-container { border-color:#587963; background:#18251e; }
+    #input-container button { background:#397450; }
+    #input-container button:hover { background:#498a60; }
+    #guess:focus-visible, button:focus-visible, select:focus-visible { outline:3px solid #c6dda2; outline-offset:3px; }
+    .source-note { color:#9db2a4; font-size:12px; max-width:760px; margin:28px auto 18px; }
+    .source-note a { color:#c6dda2; }
+  </style>
+</head>
+
+<body>
+  <div id="welcome-message">✨ Escriu o selecciona l’espècie ✨</div>
+
+  <h1>🌳 ArbreGame</h1>
+  <p class="subtitle">Arbres i palmeres · 46 espècies · 233 fotografies</p>
+
+  <div id="top-bar" style="
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+">
+    <select id="deck-select" onchange="selectDeck()" style="
+    font-size: 15px;
+    padding: 4px 8px;
+    border-radius: 6px;
+    background: #222;
+    color: #fff;
+    border: 1px solid #555;
+  ">
+      <option value="deck1">Arbres · Llistat 1</option>
+      <option value="deck2">Arbres · Llistat 2</option>
+      <option value="deck3">Arbres · Llistat 3</option>
+      <option value="deck4">Arbres · Llistat 4</option>
+      <option value="deck5">Palmeres i cica</option>
+    </select>
+
+    <div id="timer" style="
+    font-size: 20px;
+    color: #ffd54f;
+    line-height: 1;
+    margin-top: 2px;
+  ">
+      ⏱️ 0s
+    </div>
+  </div>
+
+
+
+  <div id="scoreboard"
+    style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:8px;">
+    <div class="stat correct">✅ <span id="correct-count">0</span></div>
+    <div class="stat wrong">❌ <span id="wrong-count">0</span></div>
+
+    <!-- Hidden stats for future use -->
+    <div class="stat cycles" style="display:none;">♻️ <span id="cycle-count">0</span></div>
+    <div class="stat deck" style="display:none;">🃏: <span id="deck-name">1</span></div>
+
+    <button id="toggle-best-btn" style="
+  display:flex;
+  align-items:center;
+  gap:6px;
+  background:#222;
+  border:2px solid #555;
+  border-radius:8px;
+  color:#ffca28;
+  padding:4px 10px;
+  cursor:pointer;
+  font-size:14px;
+  transition:all 0.2s ease-in-out;
+">
+      🏆 <span>Millors temps ▼</span>
+    </button>
+      <button id="skip-hide-btn" title="Prem + per a avançar 5 segons" style="
+  background:#444;
+  color:#ffb300;
+  border:none;
+  border-radius:6px;
+  padding:4px 10px;
+  cursor:pointer;
+  font-size:14px;
+  margin-left:5px;
+  transition:all 0.2s ease;
+">
+        ⏩ +5″
+      </button>
+
+
+  </div>
+
+
+
+  <div id="best-times" style="margin-top:4px;font-size:14px;color:#80cbc4;display:none;text-align:center;">
+  </div>
+
+
+  <div id="plant-container">
+    <img id="plant-image" src="" alt="Fotografia de l’espècie que cal identificar" />
+  </div>
+  <br />
+  <div id="input-container">
+    <input type="text" id="guess" placeholder="Escriu el nom..."
+      title="Només cal que escriviu 3 lletres consecutives correctament" />
+    <button id="action-button" onclick="checkOrNext()">Continua</button>
+  </div>
+
+  <p id="result"></p>
+  <p id="summary"></p>
+
+  <div id="plant-list">
+    <h2>👇 Selecciona l’espècie:</h2>
+    <ul id="plant-items"></ul>
+  </div>
+
+  <script>
+
+    const decks = {"deck1": ["acer monspessulanum", "albizia julibrissin", "brachychiton populneus", "catalpa bignonioides", "cedrus deodara", "celtis australis", "ceratonia siliqua", "cercis siliquastrum", "citrus aurantium", "cupressus sempervirens"], "deck2": ["eucalyptus camaldulensis", "ficus carica", "firmiana simplex", "ginkgo biloba", "gleditsia triacanthos", "grevillea robusta", "jacaranda mimosifolia", "lagerstroemia indica", "ligustrum lucidum", "magnolia grandiflora"], "deck3": ["melia azedarach", "olea europaea", "parkinsonia aculeata", "phytolacca dioica", "pinus halepensis", "pinus pinea", "platanus x hispanica", "populus alba", "prunus cerasifera var. pissardii", "prunus dulcis"], "deck4": ["punica granatum", "quercus ilex", "robinia pseudoacacia", "salix babylonica", "schinus molle", "styphnolobium japonicum", "tamarix gallica", "taxus baccata", "tilia tomentosa", "tipuana tipu"], "deck5": ["chamaerops humilis", "cycas revoluta", "phoenix canariensis", "phoenix dactylifera", "washingtonia filifera", "washingtonia robusta"]};
+    const plants = {"acer monspessulanum": ["treegame/species-01-01.jpg", "treegame/species-01-02.jpg", "treegame/species-01-03.jpg", "treegame/species-01-04.jpg", "treegame/species-01-05.jpg"], "albizia julibrissin": ["treegame/species-02-01.jpg", "treegame/species-02-02.jpg", "treegame/species-02-03.jpg", "treegame/species-02-04.jpg", "treegame/species-02-05.jpg"], "brachychiton populneus": ["treegame/species-03-01.jpg", "treegame/species-03-02.jpg", "treegame/species-03-03.jpg", "treegame/species-03-04.jpg", "treegame/species-03-05.jpg"], "catalpa bignonioides": ["treegame/species-04-01.jpg", "treegame/species-04-02.jpg", "treegame/species-04-03.jpg", "treegame/species-04-04.jpg", "treegame/species-04-05.jpg"], "cedrus deodara": ["treegame/species-05-01.jpg", "treegame/species-05-02.jpg", "treegame/species-05-03.jpg", "treegame/species-05-04.jpg", "treegame/species-05-05.jpg"], "celtis australis": ["treegame/species-06-01.jpg", "treegame/species-06-02.jpg", "treegame/species-06-03.jpg", "treegame/species-06-04.jpg", "treegame/species-06-05.jpg"], "ceratonia siliqua": ["treegame/species-07-01.jpg", "treegame/species-07-02.jpg", "treegame/species-07-03.jpg", "treegame/species-07-04.jpg", "treegame/species-07-05.jpg"], "cercis siliquastrum": ["treegame/species-08-01.jpg", "treegame/species-08-02.jpg", "treegame/species-08-03.jpg", "treegame/species-08-04.jpg", "treegame/species-08-05.jpg"], "chamaerops humilis": ["treegame/species-09-01.jpg", "treegame/species-09-02.jpg", "treegame/species-09-03.jpg", "treegame/species-09-04.jpg", "treegame/species-09-05.jpg"], "citrus aurantium": ["treegame/species-10-01.jpg", "treegame/species-10-02.jpg", "treegame/species-10-03.jpg", "treegame/species-10-04.jpg", "treegame/species-10-05.jpg"], "cupressus sempervirens": ["treegame/species-11-01.jpg", "treegame/species-11-02.jpg", "treegame/species-11-03.jpg", "treegame/species-11-04.jpg", "treegame/species-11-05.jpg"], "cycas revoluta": ["treegame/species-12-01.jpg", "treegame/species-12-02.jpg", "treegame/species-12-03.jpg", "treegame/species-12-04.jpg", "treegame/species-12-05.jpg", "treegame/species-12-06.jpg", "treegame/species-12-07.jpg", "treegame/species-12-08.jpg"], "eucalyptus camaldulensis": ["treegame/species-13-01.jpg", "treegame/species-13-02.jpg", "treegame/species-13-03.jpg", "treegame/species-13-04.jpg", "treegame/species-13-05.jpg"], "ficus carica": ["treegame/species-14-01.jpg", "treegame/species-14-02.jpg", "treegame/species-14-03.jpg", "treegame/species-14-04.jpg", "treegame/species-14-05.jpg"], "firmiana simplex": ["treegame/species-15-01.jpg", "treegame/species-15-02.jpg", "treegame/species-15-03.jpg", "treegame/species-15-04.jpg", "treegame/species-15-05.jpg"], "ginkgo biloba": ["treegame/species-16-01.jpg", "treegame/species-16-02.jpg", "treegame/species-16-03.jpg", "treegame/species-16-04.jpg", "treegame/species-16-05.jpg"], "gleditsia triacanthos": ["treegame/species-17-01.jpg", "treegame/species-17-02.jpg", "treegame/species-17-03.jpg", "treegame/species-17-04.jpg", "treegame/species-17-05.jpg"], "grevillea robusta": ["treegame/species-18-01.jpg", "treegame/species-18-02.jpg", "treegame/species-18-03.jpg", "treegame/species-18-04.jpg", "treegame/species-18-05.jpg"], "jacaranda mimosifolia": ["treegame/species-19-01.jpg", "treegame/species-19-02.jpg", "treegame/species-19-03.jpg", "treegame/species-19-04.jpg", "treegame/species-19-05.jpg"], "lagerstroemia indica": ["treegame/species-20-01.jpg", "treegame/species-20-02.jpg", "treegame/species-20-03.jpg", "treegame/species-20-04.jpg", "treegame/species-20-05.jpg"], "ligustrum lucidum": ["treegame/species-21-01.jpg", "treegame/species-21-02.jpg", "treegame/species-21-03.jpg", "treegame/species-21-04.jpg", "treegame/species-21-05.jpg"], "magnolia grandiflora": ["treegame/species-22-01.jpg", "treegame/species-22-02.jpg", "treegame/species-22-03.jpg", "treegame/species-22-04.jpg", "treegame/species-22-05.jpg", "treegame/species-22-06.jpg"], "melia azedarach": ["treegame/species-23-01.jpg", "treegame/species-23-02.jpg", "treegame/species-23-03.jpg", "treegame/species-23-04.jpg", "treegame/species-23-05.jpg"], "olea europaea": ["treegame/species-24-01.jpg", "treegame/species-24-02.jpg", "treegame/species-24-03.jpg", "treegame/species-24-04.jpg", "treegame/species-24-05.jpg"], "parkinsonia aculeata": ["treegame/species-25-01.jpg", "treegame/species-25-02.jpg", "treegame/species-25-03.jpg", "treegame/species-25-04.jpg", "treegame/species-25-05.jpg"], "phoenix canariensis": ["treegame/species-26-01.jpg", "treegame/species-26-02.jpg", "treegame/species-26-03.jpg", "treegame/species-26-04.jpg", "treegame/species-26-05.jpg"], "phoenix dactylifera": ["treegame/species-27-01.jpg", "treegame/species-27-02.jpg", "treegame/species-27-03.jpg", "treegame/species-27-04.jpg", "treegame/species-27-05.jpg"], "phytolacca dioica": ["treegame/species-28-01.jpg", "treegame/species-28-02.jpg", "treegame/species-28-03.jpg", "treegame/species-28-04.jpg", "treegame/species-28-05.jpg"], "pinus halepensis": ["treegame/species-29-01.jpg", "treegame/species-29-02.jpg", "treegame/species-29-03.jpg", "treegame/species-29-04.jpg", "treegame/species-29-05.jpg"], "pinus pinea": ["treegame/species-30-01.jpg", "treegame/species-30-02.jpg", "treegame/species-30-03.jpg", "treegame/species-30-04.jpg", "treegame/species-30-05.jpg"], "platanus x hispanica": ["treegame/species-31-01.jpg", "treegame/species-31-02.jpg", "treegame/species-31-03.jpg", "treegame/species-31-04.jpg", "treegame/species-31-05.jpg"], "populus alba": ["treegame/species-32-01.jpg", "treegame/species-32-02.jpg", "treegame/species-32-03.jpg", "treegame/species-32-04.jpg", "treegame/species-32-05.jpg"], "prunus cerasifera var. pissardii": ["treegame/species-33-01.jpg", "treegame/species-33-02.jpg", "treegame/species-33-03.jpg", "treegame/species-33-04.jpg", "treegame/species-33-05.jpg"], "prunus dulcis": ["treegame/species-34-01.jpg", "treegame/species-34-02.jpg", "treegame/species-34-03.jpg", "treegame/species-34-04.jpg", "treegame/species-34-05.jpg"], "punica granatum": ["treegame/species-35-01.jpg", "treegame/species-35-02.jpg", "treegame/species-35-03.jpg", "treegame/species-35-04.jpg", "treegame/species-35-05.jpg"], "quercus ilex": ["treegame/species-36-01.jpg", "treegame/species-36-02.jpg", "treegame/species-36-03.jpg", "treegame/species-36-04.jpg", "treegame/species-36-05.jpg"], "robinia pseudoacacia": ["treegame/species-37-01.jpg", "treegame/species-37-02.jpg", "treegame/species-37-03.jpg", "treegame/species-37-04.jpg", "treegame/species-37-05.jpg"], "salix babylonica": ["treegame/species-38-01.jpg", "treegame/species-38-02.jpg", "treegame/species-38-03.jpg", "treegame/species-38-04.jpg", "treegame/species-38-05.jpg"], "schinus molle": ["treegame/species-39-01.jpg", "treegame/species-39-02.jpg", "treegame/species-39-03.jpg", "treegame/species-39-04.jpg", "treegame/species-39-05.jpg"], "styphnolobium japonicum": ["treegame/species-40-01.jpg", "treegame/species-40-02.jpg", "treegame/species-40-03.jpg", "treegame/species-40-04.jpg", "treegame/species-40-05.jpg"], "tamarix gallica": ["treegame/species-41-01.jpg", "treegame/species-41-02.jpg", "treegame/species-41-03.jpg", "treegame/species-41-04.jpg", "treegame/species-41-05.jpg"], "taxus baccata": ["treegame/species-42-01.jpg", "treegame/species-42-02.jpg", "treegame/species-42-03.jpg", "treegame/species-42-04.jpg"], "tilia tomentosa": ["treegame/species-43-01.jpg", "treegame/species-43-02.jpg", "treegame/species-43-03.jpg", "treegame/species-43-04.jpg", "treegame/species-43-05.jpg"], "tipuana tipu": ["treegame/species-44-01.jpg", "treegame/species-44-02.jpg", "treegame/species-44-03.jpg", "treegame/species-44-04.jpg", "treegame/species-44-05.jpg"], "washingtonia filifera": ["treegame/species-45-01.jpg", "treegame/species-45-02.jpg", "treegame/species-45-03.jpg", "treegame/species-45-04.jpg", "treegame/species-45-05.jpg"], "washingtonia robusta": ["treegame/species-46-01.jpg", "treegame/species-46-02.jpg", "treegame/species-46-03.jpg", "treegame/species-46-04.jpg", "treegame/species-46-05.jpg"]};
+    const commonNames = {"acer monspessulanum": "Auró negre / Arce de Montpellier", "albizia julibrissin": "Acàcia de Constantinoble / Árbol de la seda", "brachychiton populneus": "Arbre ampolla / Árbol botella", "catalpa bignonioides": "Catalpa", "cedrus deodara": "Cedre de l'Himàlaia / Cedro del Himalaya", "celtis australis": "Lledoner / Almez", "ceratonia siliqua": "Garrofer / Algarrobo", "cercis siliquastrum": "Arbre de l'amor / Arbre de Judes / Árbol del amor", "citrus aurantium": "Taronger agre / Naranjo amargo", "cupressus sempervirens": "Xiprer / Ciprés", "eucalyptus camaldulensis": "Eucaliptus de fulla estreta / Gomero rojo", "ficus carica": "Figuera / Higuera", "firmiana simplex": "Firmiana / Parasol de la China", "ginkgo biloba": "Ginkgo / Árbol de los cuarenta escudos", "gleditsia triacanthos": "Acàcia de les tres punxes / Acacia de tres espinas", "grevillea robusta": "Roure australià / Roble australiano", "jacaranda mimosifolia": "Xicranda / Jacaranda", "lagerstroemia indica": "Arbre de Júpiter / Árbol de Júpiter", "ligustrum lucidum": "Troana / Aligustre del Japón", "magnolia grandiflora": "Magnòlia / Magnolio común", "melia azedarach": "Mèlia / Cinamomo", "olea europaea": "Olivera / Olivo", "parkinsonia aculeata": "Parquinsònia / Palo verde / Espinillo", "phytolacca dioica": "Bellaombra / Ombú / Árbol de la bella sombra", "pinus halepensis": "Pi blanc / Pino carrasco", "pinus pinea": "Pi pinyoner / Pino piñonero", "platanus x hispanica": "Plàtan d'ombra / Plátano de sombra", "populus alba": "Àlber / Xop blanc / Álamo blanco", "prunus cerasifera var. pissardii": "Prunera de fulla vermella / Ciruelo rojo", "prunus dulcis": "Ametller / Almendro", "punica granatum": "Magraner / Granado", "quercus ilex": "Alzina / Encina", "robinia pseudoacacia": "Robínia / Falsa acacia", "salix babylonica": "Desmai / Sauce llorón", "schinus molle": "Fals pebrer / Falso pimentero", "styphnolobium japonicum": "Acàcia del Japó / Sófora", "tamarix gallica": "Tamariu / Tamarell / Tamarindo / Taray", "taxus baccata": "Teix / Tejo", "tilia tomentosa": "Til·ler argentat / Tilo plateado", "tipuana tipu": "Tipuana / Palo rosa", "washingtonia filifera": "Whasingtònia / Palmera de California", "washingtonia robusta": "Palmera robusta / Palmera mexicana", "chamaerops humilis": "Margalló / Palmito", "cycas revoluta": "Cica / Cica del Japó", "phoenix canariensis": "Palmera canària / Palmera canaria", "phoenix dactylifera": "Palmera datilera / Palmera datilera"};
+
+    // vars
+    const savedDeck = localStorage.getItem("treegame.selectedDeck");
+    let currentDeck = decks[savedDeck] || decks.deck1;
+    document.addEventListener("DOMContentLoaded", () => {
+      const select = document.getElementById("deck-select");
+      if (savedDeck) {
+        select.value = savedDeck;
+        const listNumber = select.options[select.selectedIndex].text.match(/\d+/)?.[0] || "?";
+        document.getElementById("deck-name").textContent = select.value.replace('deck', '');
+      }
+
+    });
+    let currentSciName = "";
+    let currentImage = "";
+    let zoomLevel = 1;
+    let correct = 0;
+    let wrong = 0;
+    let cycles = 0;
+    let phase = 1;
+    let answered = false;
+    let attempts = 0;
+    let deck = [];
+    let remainingImages = {};
+    let showingCommon = false;
+    let completedPlants = new Set();
+    let startTime = null;
+    let timerInterval = null;
+    let bestTimes = JSON.parse(localStorage.getItem("treegame.bestTimes") || "{}");
+
+
+    function renderList(isCommon = false, currentPlant = null) {
+      const ul = document.getElementById("plant-items");
+      ul.innerHTML = "";
+
+      currentDeck.forEach(name => {
+        const li = document.createElement("li");
+        li.id = "plant-" + name.replace(/\s+/g, "-");
+        li.textContent = isCommon ? (commonNames[name] || name) : name;
+
+        if (completedPlants.has(name)) {
+          li.classList.add("completed");
+        }
+
+        li.addEventListener("click", () => {
+          if (isCommon) {
+            if (name === currentPlant) {
+              correct++;
+              updateScoreboard();
+
+              const remaining = remainingImages[name] || [];
+              if (remaining.length <= 1) {
+                markPlantCompleted(name);
+                deck = deck.filter(n => n !== name);
+              } else {
+                remainingImages[name] = remaining.filter(image => image !== currentImage);
+              }
+
+              showingCommon = false;
+              renderList(false);
+              nextPlant();
+            }
+          } else {
+            if (showingCommon) return;
+
+            const sciName = name;
+            if (currentSciName === name) {
+              correct++;
+              updateScoreboard();
+              document.getElementById("result").innerHTML =
+                `✅ Correcte → <span class="sci-name">${sciName}</span>`;
+              phase = 2;
+              answered = false;
+              switchToCommonNames(name);
+            } else {
+              wrong++;
+              updateScoreboard();
+              document.getElementById("result").innerHTML =
+                `❌ Incorrecte → Aquesta imatge pertany a <span class="sci-name">${currentSciName}</span>`;
+            }
+          }
+        });
+
+        ul.appendChild(li);
+      });
+    }
+
+
+    function switchToCommonNames(currentPlant) {
+      showingCommon = true;
+      renderList(true, currentPlant);
+    }
+
+
+    function renderPlantList() {
+      renderList(false);
+    }
+
+    function markPlantCompleted(name) {
+      completedPlants.add(name);
+      const li = document.getElementById("plant-" + name.replace(/\s+/g, "-"));
+      if (li) li.classList.add("completed");
+    }
+
+
+    function shuffle(array) {
+      for (let i = array.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [array[i], array[j]] = [array[j], array[i]];
+      }
+      return array;
+    }
+
+    // // TEST MoDE:
+    // function forceCycleCompletion() {
+    //   currentDeck.forEach(name => completedPlants.add(name));
+    //   deck = [];
+    //   cycles++;
+    //   updateScoreboard();
+    //   showCycleCompletionMessage();
+    //   console.log("🧪 Test: cicle forçat manualment.");
+    // }
+
+    // // Optional: listen for "T" key to force cycle completion
+    // document.addEventListener("keydown", (e) => {
+    //   const target = e.target.tagName.toLowerCase();
+    //   if (target === "input" || target === "textarea") return;
+
+    //   if (e.key.toLowerCase() === "t") {
+    //     forceCycleCompletion();
+    //   }
+    // });
+
+    function startTimer() {
+      if (timerInterval) clearInterval(timerInterval);
+      startTime = Date.now();
+      const timerDisplay = document.getElementById("timer");
+
+      timerInterval = setInterval(() => {
+        const elapsedSeconds = (Date.now() - startTime) / 1000;
+        timerDisplay.textContent = `⏱️ ${formatElapsedTime(elapsedSeconds)}`;
+      }, 1000);
+    }
+
+
+
+    function stopTimer() {
+      if (!timerInterval) return 0;
+      clearInterval(timerInterval);
+      timerInterval = null;
+      const elapsed = ((Date.now() - startTime) / 1000).toFixed(1);
+      startTime = null;
+      return parseFloat(elapsed);
+    }
+
+    function formatElapsedTime(totalSeconds) {
+      totalSeconds = Math.floor(totalSeconds);
+      const days = Math.floor(totalSeconds / 86400);
+      const hours = Math.floor((totalSeconds % 86400) / 3600);
+      const minutes = Math.floor((totalSeconds % 3600) / 60);
+      const seconds = totalSeconds % 60;
+
+      let parts = [];
+      if (days > 0) parts.push(`${days}d`);
+      if (hours > 0 || days > 0) parts.push(`${hours}h`);
+      if (minutes > 0 || hours > 0 || days > 0) parts.push(`${minutes}m`);
+      parts.push(`${seconds}s`);
+      return parts.join(" ");
+    }
+
+    function saveBestTime(elapsed) {
+      const deckName = document.getElementById("deck-select").value;
+      if (!elapsed || elapsed <= 0) return;
+
+      if (!bestTimes[deckName] || elapsed < bestTimes[deckName]) {
+        bestTimes[deckName] = elapsed;
+        localStorage.setItem("treegame.bestTimes", JSON.stringify(bestTimes));
+      }
+      renderBestTimes();
+    }
+
+    function renderBestTimes() {
+      const container = document.getElementById("best-times");
+      if (!container) return;
+      container.innerHTML = "<h3>🏆 Millors temps</h3>";
+
+      const ul = document.createElement("ul");
+      Object.keys(bestTimes).forEach(deck => {
+        const formatted = formatElapsedTime(bestTimes[deck]);
+        const li = document.createElement("li");
+        li.textContent = `${deck.replace('deck', 'Llistat ')} → ${formatted}`;
+        ul.appendChild(li);
+      });
+      container.appendChild(ul);
+    }
+
+
+    function initDeck() {
+      deck = shuffle(currentDeck.map((name) => name));
+      remainingImages = {};
+      currentDeck.forEach((name) => {
+        remainingImages[name] = plants[name] ? plants[name].slice() : [];
+      });
+      currentDeck = shuffle([...currentDeck]);
+      renderPlantList();
+      renderBestTimes();
+    }
+
+    function selectDeck() {
+      const select = document.getElementById("deck-select");
+      const selected = select.value;
+      const newDeck = decks[selected];
+      completedPlants.clear();
+      showingCommon = false;
+      const summary = document.getElementById("summary");
+      summary.innerHTML = "";
+      summary.removeAttribute("style");
+
+      if (!newDeck || newDeck.length === 0) {
+        document.getElementById("summary").textContent = "⚠️ Aquesta llista està buida!";
+        return;
+      }
+
+      correct = 0;
+      wrong = 0;
+      cycles = 0;
+      updateScoreboard();
+
+      localStorage.setItem("treegame.selectedDeck", selected);
+      currentDeck = [...newDeck];
+      document.getElementById("deck-name").textContent = selected.replace('deck', '');
+
+      initDeck();
+      nextPlant();
+      startTimer();
+    }
+
+    function normalize(text) {
+      return text
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase();
+    }
+
+    function isApproxMatch(input, target) {
+      input = normalize(input);
+      target = normalize(target);
+
+      if (input.length < 3) return false;
+
+      for (let i = 0; i < input.length - 2; i++) {
+        const segment = input.slice(i, i + 3);
+        if (target.includes(segment)) return true;
+      }
+
+      let matches = 0;
+      for (let char of input) {
+        if (target.includes(char)) matches++;
+      }
+      return matches / target.length >= 0.6;
+    }
+
+    function nextPlant() {
+      if (showingCommon) {
+        showingCommon = false;
+        renderPlantList();
+      }
+
+      if (deck.length === 0) {
+        const allCompleted = currentDeck.every(name => completedPlants.has(name));
+
+        if (allCompleted) {
+          cycles++;
+          updateScoreboard();
+          setTimeout(() => showCycleCompletionMessage(), 100);
+          return;
+        } else {
+          deck = shuffle(currentDeck.filter(name => !completedPlants.has(name)));
+          nextPlant();
+          return;
+        }
+      }
+
+      const randomIndex = Math.floor(Math.random() * deck.length);
+      currentSciName = deck[randomIndex];
+      const imgs = remainingImages[currentSciName];
+      if (!imgs || imgs.length === 0) return nextPlant();
+      currentImage = imgs[Math.floor(Math.random() * imgs.length)];
+
+      const img = document.getElementById("plant-image");
+      img.src = currentImage;
+      img.style.transform = "scale(1)";
+      zoomLevel = 1;
+
+      stopProgressiveHide();
+      startProgressiveHide();
+
+      document.getElementById("result").textContent = "";
+      const guessInput = document.getElementById("guess");
+      guessInput.value = "";
+      guessInput.disabled = false;
+      guessInput.focus();
+      answered = false;
+      phase = 1;
+    }
+
+    function checkOrNext() {
+      const guessInput = document.getElementById("guess");
+      const guess = normalize(guessInput.value.trim());
+      const sciName = normalize(currentSciName);
+      const common = normalize(commonNames[currentSciName] || "");
+
+      if (answered || guess === "") {
+        attempts++;
+        updateScoreboard();
+
+        showingCommon = false;
+        renderPlantList();
+        document.getElementById("result").textContent = "";
+
+        nextPlant();
+        return;
+      }
+
+      if (phase === 1) {
+        attempts++;
+        if (isApproxMatch(guess, sciName)) {
+          document.getElementById("result").innerHTML =
+            `✅ Correcte (fase 1) → <span class="sci-name">${currentSciName}</span>`;
+          phase = 2;
+          guessInput.value = "";
+
+          switchToCommonNames(currentSciName);
+          return;
+        } else {
+          wrong++;
+          document.getElementById("result").innerHTML =
+            `❌ La correcta era: <span class="sci-name">${currentSciName}</span> <span class="common-name">${commonNames[currentSciName] || ""}</span>`;
+          answered = true;
+        }
+        updateScoreboard();
+        return;
+      }
+
+      if (phase === 2) {
+        attempts++;
+        if (isApproxMatch(guess, common)) {
+          correct++;
+          document.getElementById(
+            "result"
+          ).innerHTML = `✅ Correcte (fase 2) → <span class="sci-name">${currentSciName}</span> <span class="common-name">${commonNames[currentSciName] || ""
+          }</span>`;
+          remainingImages[currentSciName] = remainingImages[
+            currentSciName
+          ].filter((img) => img !== currentImage);
+          if (remainingImages[currentSciName].length === 0) {
+            deck = deck.filter((name) => name !== currentSciName);
+            markPlantCompleted(currentSciName);
+          }
+
+          if (deck.length === 0) {
+            cycles++;
+            updateScoreboard();
+
+            showCycleCompletionMessage();
+            return;
+          }
+
+        } else {
+          wrong++;
+          document.getElementById(
+            "result"
+          ).innerHTML = `❌ La correcta era: <span class="sci-name">${currentSciName}</span> <span class="common-name">${commonNames[currentSciName] || ""
+          }</span>`;
+        }
+        answered = true;
+        updateScoreboard();
+      }
+    }
+
+    function updateScoreboard() {
+      document.getElementById("correct-count").textContent = correct;
+      document.getElementById("wrong-count").textContent = wrong;
+      document.getElementById("cycle-count").textContent = cycles;
+    }
+
+    const img = document.getElementById("plant-image");
+    img.addEventListener("wheel", (event) => {
+      event.preventDefault();
+      const rect = img.getBoundingClientRect();
+      const x = ((event.clientX - rect.left) / rect.width) * 100;
+      const y = ((event.clientY - rect.top) / rect.height) * 100;
+      img.style.transformOrigin = `${x}% ${y}%`;
+      zoomLevel += event.deltaY < 0 ? 0.1 : -0.1;
+      zoomLevel = Math.max(0.5, Math.min(3, zoomLevel));
+      img.style.transform = `scale(${zoomLevel})`;
+    });
+
+    let initialDistance = 0;
+    let lastZoomLevel = 1;
+
+    img.addEventListener("touchstart", (event) => {
+      if (event.touches.length === 2) {
+        event.preventDefault();
+
+        const dx = event.touches[0].clientX - event.touches[1].clientX;
+        const dy = event.touches[0].clientY - event.touches[1].clientY;
+        initialDistance = Math.sqrt(dx * dx + dy * dy);
+
+        const rect = img.getBoundingClientRect();
+        const midX = ((event.touches[0].clientX + event.touches[1].clientX) / 2 - rect.left) / rect.width * 100;
+        const midY = ((event.touches[0].clientY + event.touches[1].clientY) / 2 - rect.top) / rect.height * 100;
+
+        img.style.transformOrigin = `${midX}% ${midY}%`;
+        lastZoomLevel = zoomLevel;
+      }
+    }, { passive: false });
+
+    img.addEventListener("touchmove", (event) => {
+      if (event.touches.length === 2) {
+        event.preventDefault();
+
+        const dx = event.touches[0].clientX - event.touches[1].clientX;
+        const dy = event.touches[0].clientY - event.touches[1].clientY;
+        const newDistance = Math.sqrt(dx * dx + dy * dy);
+
+        const scaleChange = newDistance / initialDistance;
+        let newZoom = lastZoomLevel * scaleChange;
+
+        newZoom = Math.max(0.5, Math.min(3, newZoom));
+
+        zoomLevel = newZoom;
+        img.style.transform = `scale(${zoomLevel})`;
+      }
+    }, { passive: false });
+
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Enter") {
+        document.getElementById("action-button").click();
+        document.getElementById("guess").focus();
+      }
+    });
+    setTimeout(() => {
+      const msg = document.getElementById("welcome-message");
+      if (msg) msg.remove();
+    }, 3000);
+
+    document.querySelector("h1").addEventListener("click", () => {
+      location.reload();
+    });
+
+    fetch("https://api.github.com/repos/fitfulg/plantgame/commits/main")
+      .then(response => response.json())
+      .then(data => {
+        const hash = data.sha.substring(0, 4).toUpperCase();
+        const versionTag = document.getElementById("version-tag");
+        if (versionTag) versionTag.textContent = `v${hash}`;
+      })
+      .catch(() => {
+        const versionTag = document.getElementById("version-tag");
+        if (versionTag) versionTag.textContent = "v----";
+      });
+
+    let hideInterval = null;
+
+    function startProgressiveHide() {
+      clearInterval(hideInterval);
+
+      const allPlants = Array.from(document.querySelectorAll("#plant-items li"));
+      const total = allPlants.length;
+      if (total <= 1) return;
+
+      const correctId = "plant-" + currentSciName.replace(/\s+/g, "-");
+      let visible = allPlants.map(li => li.id);
+      let step = 0;
+
+      hideInterval = setInterval(() => {
+        const remaining = visible.filter(id => id !== correctId);
+        if (remaining.length === 0) {
+          clearInterval(hideInterval);
+          return;
+        }
+
+        const toHide = Math.min(3, remaining.length - 1);
+
+        const selected = shuffle([...remaining]).slice(0, toHide);
+        selected.forEach(id => {
+          const el = document.getElementById(id);
+          if (el) el.style.display = "none";
+        });
+
+        visible = visible.filter(id => !selected.includes(id));
+
+        if (visible.length === 1 && visible[0] === correctId) {
+          clearInterval(hideInterval);
+        }
+
+      }, 5000);
+    }
+
+    function skipHideStep() {
+      const allPlants = Array.from(document.querySelectorAll("#plant-items li"))
+        .filter(li => li.style.display !== "none");
+      if (allPlants.length <= 1) return;
+
+      const correctId = "plant-" + currentSciName.replace(/\s+/g, "-");
+      const remaining = allPlants.filter(li => li.id !== correctId);
+
+      if (remaining.length === 0) return;
+
+      const toHide = Math.min(3, remaining.length - 1);
+      const selected = shuffle([...remaining]).slice(0, toHide);
+      selected.forEach(li => li.style.display = "none");
+
+      if (startTime) {
+        startTime -= 5000;
+      }
+    }
+
+
+
+    function stopProgressiveHide() {
+      clearInterval(hideInterval);
+      const allPlants = document.querySelectorAll("#plant-items li");
+      allPlants.forEach(li => li.style.display = "");
+    }
+
+    initDeck();
+    nextPlant();
+    renderBestTimes();
+    startTimer();
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const skipBtn = document.getElementById("skip-hide-btn");
+      if (skipBtn && typeof skipHideStep === "function") {
+        skipBtn.addEventListener("click", skipHideStep);
+      }
+
+      const toggleBtn = document.getElementById("toggle-best-btn");
+      const bestTimesDiv = document.getElementById("best-times");
+
+      if (toggleBtn && bestTimesDiv) {
+        toggleBtn.addEventListener("click", () => {
+          const isVisible = bestTimesDiv.style.display === "block";
+          bestTimesDiv.style.display = isVisible ? "none" : "block";
+          toggleBtn.querySelector("span").textContent = isVisible
+            ? "Millors temps ▼"
+            : "Amagar millors temps ▲";
+        });
+      }
+    });
+
+
+    function showCycleCompletionMessage() {
+      const elapsed = stopTimer();
+      saveBestTime(elapsed);
+      if (document.querySelector("#restart-deck-btn") || document.querySelector("#next-deck-btn")) return;
+      const formattedElapsed = formatElapsedTime(elapsed);
+
+      stopProgressiveHide();
+
+      const summary = document.getElementById("summary");
+      const currentSelect = document.getElementById("deck-select");
+      const nextIndex = currentSelect.selectedIndex + 1;
+
+      summary.style.position = "fixed";
+      summary.style.bottom = "10%";
+      summary.style.left = "50%";
+      summary.style.transform = "translateX(-50%)";
+      summary.style.background = "rgba(0,0,0,0.9)";
+      summary.style.color = "#fff";
+      summary.style.padding = "16px 18px";
+      summary.style.borderRadius = "12px";
+      summary.style.zIndex = "9999";
+      summary.style.textAlign = "center";
+      summary.style.boxShadow = "0 0 12px rgba(255,255,255,0.25)";
+      summary.style.maxWidth = "90%";
+      summary.style.fontSize = "16px";
+      summary.style.lineHeight = "1.4";
+      summary.style.animation = "fadeIn 0.4s ease-in-out";
+
+      summary.innerHTML = `
+🎉 <b>Has completat el llistat!</b><br>
+<small>⏱️ Temps: <b>${formattedElapsed}</b></small><br><br>
+Vols passar al següent o reiniciar aquest?<br><br>
+    <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+      <button id="restart-deck-btn"
+        style="padding:10px 18px;border:none;border-radius:6px;
+        background:#2196f3;color:white;font-size:15px;cursor:pointer;">
+        🔁 Reiniciar
+      </button>
+      ${nextIndex < currentSelect.options.length
+          ? `<button id="next-deck-btn"
+            style="padding:10px 18px;border:none;border-radius:6px;
+            background:#4caf50;color:white;font-size:15px;cursor:pointer;">
+            ⏭️ Següent
+          </button>`
+          : ""
+        }
+    </div>
+  `;
+
+      document.getElementById("restart-deck-btn").addEventListener("click", () => {
+        summary.removeAttribute("style");
+        summary.innerHTML = "";
+        cycles = 0;
+        correct = 0;
+        wrong = 0;
+        completedPlants.clear();
+        updateScoreboard();
+        initDeck();
+        nextPlant();
+        startTimer();
+      });
+
+      const nextBtn = document.getElementById("next-deck-btn");
+      if (nextBtn) {
+        nextBtn.addEventListener("click", () => {
+          summary.removeAttribute("style");
+          summary.innerHTML = "";
+          if (nextIndex < currentSelect.options.length) {
+            currentSelect.selectedIndex = nextIndex;
+            selectDeck();
+          } else {
+            summary.innerHTML = "🏁 <b>Has completat totes les llistes!</b>";
+          }
+        });
+      }
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "+" || e.key === "=") {
+        e.preventDefault();
+        const skipBtn = document.getElementById("skip-hide-btn");
+        if (skipBtn) skipBtn.click();
+      }
+    });
+
+  </script>
+
+  <div id="version-tag" style="
+  position: fixed;
+  bottom: 6px;
+  right: 8px;
+  font-size: 12px;
+  font-family: monospace;
+  color: #bbb;
+  opacity: 0.7;
+  user-select: none;
+  pointer-events: none;
+  text-shadow: 0 0 3px #000;
+">
+  </div>
+
+  <footer class="source-note">Fotografies i nomenclatura: Parcs i Jardins de Barcelona, Institut Municipal. Material «Reconeixement de plantes: arbres i palmeres» · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener">CC BY-NC-ND 4.0</a>. La cica s’inclou amb les palmeres per estudiar-la; botànicament no és una palmera.</footer>
+</body>
+
+</html>
