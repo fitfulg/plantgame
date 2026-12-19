@@ -345,6 +345,9 @@
     #input-container button { background:#397450; }
     #input-container button:hover { background:#498a60; }
     #guess:focus-visible, button:focus-visible, select:focus-visible { outline:3px solid #c6dda2; outline-offset:3px; }
+    #skip-hide-btn { display:inline-flex; align-items:center; gap:6px; white-space:nowrap; font-variant-numeric:tabular-nums; }
+    #skip-hide-btn s { font-weight:700; text-decoration-thickness:2px; }
+    #skip-hide-btn:disabled { opacity:0.6; cursor:not-allowed; }
     #plant-items li.eliminated { opacity:0.35; text-decoration:line-through; cursor:default; }
   </style>
 </head>
@@ -414,7 +417,7 @@
 ">
       🏆 <span>Millors temps ▼</span>
     </button>
-      <button id="skip-hide-btn" title="Pista: descarta una opció sense moure les altres (+5 segons)" style="
+      <button id="skip-hide-btn" type="button" title="Ratlla una opció incorrecta (+10 segons per pista). Màxim 2 pistes." style="
   background:#444;
   color:#ffb300;
   border:none;
@@ -425,7 +428,7 @@
   margin-left:5px;
   transition:all 0.2s ease;
 ">
-        ⏩ +5″
+        <s aria-hidden="true">ab</s> <span id="hint-count">0/2</span> <span aria-hidden="true">·</span> <span id="hint-cost">+10 s</span>
       </button>
 
 
@@ -485,6 +488,8 @@
     let deck = [];
     let remainingImages = {};
     let questionOptions = [];
+    const MAX_HINTS = 2;
+    const HINT_PENALTY_SECONDS = 10;
     let showingCommon = false;
     let completedPlants = new Set();
     let startTime = null;
@@ -553,6 +558,7 @@
         });
         ul.appendChild(li);
       });
+      updateHintButton();
     }
 
 
@@ -604,15 +610,18 @@
     function startTimer() {
       if (timerInterval) clearInterval(timerInterval);
       startTime = Date.now();
-      const timerDisplay = document.getElementById("timer");
-
-      timerInterval = setInterval(() => {
-        const elapsedSeconds = (Date.now() - startTime) / 1000;
-        timerDisplay.textContent = `⏱️ ${formatElapsedTime(elapsedSeconds)}`;
-      }, 1000);
+      updateTimerDisplay();
+      timerInterval = setInterval(updateTimerDisplay, 1000);
+      updateHintButton();
     }
 
 
+
+    function updateTimerDisplay() {
+      if (startTime === null) return;
+      const elapsedSeconds = (Date.now() - startTime) / 1000;
+      document.getElementById("timer").textContent = `⏱️ ${formatElapsedTime(elapsedSeconds)}`;
+    }
 
     function stopTimer() {
       if (!timerInterval) return 0;
@@ -620,6 +629,7 @@
       timerInterval = null;
       const elapsed = ((Date.now() - startTime) / 1000).toFixed(1);
       startTime = null;
+      updateHintButton();
       return parseFloat(elapsed);
     }
 
@@ -771,6 +781,7 @@
       guessInput.focus();
       answered = false;
       phase = 1;
+      updateHintButton();
     }
 
     function checkOrNext() {
@@ -851,6 +862,7 @@
       document.getElementById("correct-count").textContent = correct;
       document.getElementById("wrong-count").textContent = wrong;
       document.getElementById("cycle-count").textContent = cycles;
+      updateHintButton();
     }
 
     const img = document.getElementById("plant-image");
@@ -931,8 +943,23 @@
         if (versionTag) versionTag.textContent = "v----";
       });
 
+    function updateHintButton() {
+      const button = document.getElementById("skip-hide-btn");
+      const used = document.querySelectorAll("#plant-items li.eliminated").length;
+      document.getElementById("hint-count").textContent = `${used}/${MAX_HINTS}`;
+      document.getElementById("hint-cost").textContent = `+${HINT_PENALTY_SECONDS} s`;
+      const description = `${used} de ${MAX_HINTS} pistes utilitzades. +${HINT_PENALTY_SECONDS} segons per pista.`;
+      button.title = used >= MAX_HINTS
+        ? `Límit de pistes assolit. ${description}`
+        : `Ratlla una opció incorrecta (tecla +). ${description}`;
+      button.setAttribute("aria-label", button.title);
+      button.disabled = answered || startTime === null || used >= MAX_HINTS || questionOptions.length < 2;
+    }
+
     function skipHideStep() {
-      if (answered) return;
+      if (answered || startTime === null) return;
+      const used = document.querySelectorAll("#plant-items li.eliminated").length;
+      if (used >= MAX_HINTS) return;
       const correctId = "plant-" + currentSciName.replace(/\s+/g, "-");
       const remaining = Array.from(document.querySelectorAll("#plant-items li"))
         .filter(li => li.id !== correctId && !li.classList.contains("eliminated"));
@@ -942,7 +969,9 @@
       const eliminated = remaining[Math.floor(Math.random() * remaining.length)];
       eliminated.classList.add("eliminated");
       eliminated.setAttribute("aria-disabled", "true");
-      if (startTime) startTime -= 5000;
+      startTime -= HINT_PENALTY_SECONDS * 1000;
+      updateTimerDisplay();
+      updateHintButton();
     }
 
     function stopProgressiveHide() {
@@ -950,6 +979,7 @@
         li.classList.remove("eliminated");
         li.removeAttribute("aria-disabled");
       });
+      updateHintButton();
     }
 
     initDeck();
