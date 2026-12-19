@@ -332,6 +332,7 @@
         opacity: 0.9;
       }
     }
+    #plant-items li.eliminated { opacity:0.35; text-decoration:line-through; cursor:default; }
   </style>
 </head>
 
@@ -400,7 +401,8 @@
   transition:all 0.2s ease-in-out;
 ">
       🏆 <span>Millors temps ▼</span>
-      <button id="skip-hide-btn" title="Prem + per a avançar 5 segons" style="
+    </button>
+      <button id="skip-hide-btn" title="Pista: descarta una opció sense moure les altres (+5 segons)" style="
   background:#444;
   color:#ffb300;
   border:none;
@@ -413,8 +415,6 @@
 ">
         ⏩ +5″
       </button>
-
-    </button>
 
 
   </div>
@@ -860,6 +860,7 @@
     let attempts = 0;
     let deck = [];
     let remainingImages = {};
+    let questionOptions = [];
     let showingCommon = false;
     let completedPlants = new Set();
     let startTime = null;
@@ -867,58 +868,65 @@
     let bestTimes = JSON.parse(localStorage.getItem("bestTimes") || "{}");
 
 
+    function prepareQuestionOptions() {
+      const distractors = shuffle(currentDeck.filter(name => name !== currentSciName));
+      questionOptions = shuffle([currentSciName, ...distractors.slice(0, 3)]);
+    }
+
     function renderList(isCommon = false, currentPlant = null) {
       const ul = document.getElementById("plant-items");
       ul.innerHTML = "";
 
-      currentDeck.forEach(name => {
+      questionOptions.forEach(name => {
         const li = document.createElement("li");
         li.id = "plant-" + name.replace(/\s+/g, "-");
         li.textContent = isCommon ? (commonNames[name] || name) : name;
 
-        if (completedPlants.has(name)) {
-          li.classList.add("completed");
-        }
+        if (completedPlants.has(name)) li.classList.add("completed");
 
         li.addEventListener("click", () => {
+          if (answered || li.classList.contains("eliminated")) return;
           if (isCommon) {
             if (name === currentPlant) {
               correct++;
-              updateScoreboard();
-
-              const remaining = remainingImages[name] || [];
-              if (remaining.length <= 1) {
+              remainingImages[name] = remainingImages[name].filter(image => image !== currentImage);
+              if (remainingImages[name].length === 0) {
                 markPlantCompleted(name);
                 deck = deck.filter(n => n !== name);
-              } else {
-                remaining.pop();
               }
-
-              showingCommon = false;
-              renderList(false);
-              nextPlant();
+              document.getElementById("result").textContent =
+                "✅ Correcte: " + currentSciName + " · " + (commonNames[name] || name);
+              answered = true;
+              updateScoreboard();
+              if (deck.length === 0) {
+                cycles++;
+                updateScoreboard();
+                showCycleCompletionMessage();
+              }
+            } else {
+              wrong++;
+              document.getElementById("result").textContent =
+                "❌ La correcta era: " + (commonNames[currentSciName] || currentSciName);
+              answered = true;
+              updateScoreboard();
             }
           } else {
             if (showingCommon) return;
-
-            const sciName = name;
             if (currentSciName === name) {
               correct++;
               updateScoreboard();
-              document.getElementById("result").innerHTML =
-                `✅ Correcte → <span class="sci-name">${sciName}</span>`;
+              document.getElementById("result").textContent = "✅ Correcte: " + name;
               phase = 2;
-              answered = false;
-              setTimeout(() => renderList(true, name), 200);
+              document.getElementById("guess").value = "";
+              switchToCommonNames(name);
             } else {
               wrong++;
               updateScoreboard();
-              document.getElementById("result").innerHTML =
-                `❌ Incorrecte → Aquesta imatge pertany a <span class="sci-name">${currentSciName}</span>`;
+              document.getElementById("result").textContent =
+                "❌ Aquesta imatge pertany a " + currentSciName;
             }
           }
         });
-
         ul.appendChild(li);
       });
     }
@@ -1034,6 +1042,8 @@
 
 
     function initDeck() {
+      completedPlants.clear();
+      questionOptions = [];
       deck = shuffle(currentDeck.map((name) => name));
       remainingImages = {};
       currentDeck.forEach((name) => {
@@ -1094,10 +1104,7 @@
     }
 
     function nextPlant() {
-      if (showingCommon) {
-        showingCommon = false;
-        renderPlantList();
-      }
+      showingCommon = false;
 
       if (deck.length === 0) {
         const allCompleted = currentDeck.every(name => completedPlants.has(name));
@@ -1125,8 +1132,8 @@
       img.style.transform = "scale(1)";
       zoomLevel = 1;
 
-      stopProgressiveHide();
-      startProgressiveHide();
+      prepareQuestionOptions();
+      renderPlantList();
 
       document.getElementById("result").textContent = "";
       const guessInput = document.getElementById("guess");
@@ -1295,68 +1302,26 @@
         if (versionTag) versionTag.textContent = "v----";
       });
 
-    let hideInterval = null;
-
-    function startProgressiveHide() {
-      clearInterval(hideInterval);
-
-      const allPlants = Array.from(document.querySelectorAll("#plant-items li"));
-      const total = allPlants.length;
-      if (total <= 1) return;
-
-      const correctId = "plant-" + currentSciName.replace(/\s+/g, "-");
-      let visible = allPlants.map(li => li.id);
-      let step = 0;
-
-      hideInterval = setInterval(() => {
-        const remaining = visible.filter(id => id !== correctId);
-        if (remaining.length === 0) {
-          clearInterval(hideInterval);
-          return;
-        }
-
-        const toHide = Math.min(3, remaining.length - 1);
-
-        const selected = shuffle([...remaining]).slice(0, toHide);
-        selected.forEach(id => {
-          const el = document.getElementById(id);
-          if (el) el.style.display = "none";
-        });
-
-        visible = visible.filter(id => !selected.includes(id));
-
-        if (visible.length === 1 && visible[0] === correctId) {
-          clearInterval(hideInterval);
-        }
-
-      }, 5000);
-    }
 
     function skipHideStep() {
-      const allPlants = Array.from(document.querySelectorAll("#plant-items li"))
-        .filter(li => li.style.display !== "none");
-      if (allPlants.length <= 1) return;
-
+      if (answered) return;
       const correctId = "plant-" + currentSciName.replace(/\s+/g, "-");
-      const remaining = allPlants.filter(li => li.id !== correctId);
+      const remaining = Array.from(document.querySelectorAll("#plant-items li"))
+        .filter(li => li.id !== correctId && !li.classList.contains("eliminated"));
+      if (remaining.length <= 1) return;
 
-      if (remaining.length === 0) return;
-
-      const toHide = Math.min(3, remaining.length - 1);
-      const selected = shuffle([...remaining]).slice(0, toHide);
-      selected.forEach(li => li.style.display = "none");
-
-      if (startTime) {
-        startTime -= 5000;
-      }
+      // Manual hints keep every option in its original position.
+      const eliminated = remaining[Math.floor(Math.random() * remaining.length)];
+      eliminated.classList.add("eliminated");
+      eliminated.setAttribute("aria-disabled", "true");
+      if (startTime) startTime -= 5000;
     }
 
-
-
     function stopProgressiveHide() {
-      clearInterval(hideInterval);
-      const allPlants = document.querySelectorAll("#plant-items li");
-      allPlants.forEach(li => li.style.display = "");
+      document.querySelectorAll("#plant-items li").forEach(li => {
+        li.classList.remove("eliminated");
+        li.removeAttribute("aria-disabled");
+      });
     }
 
     initDeck();
